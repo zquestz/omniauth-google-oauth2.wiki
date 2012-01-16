@@ -1,0 +1,1 @@
+Welcome to the omniauth-google-oauth2 wiki!
