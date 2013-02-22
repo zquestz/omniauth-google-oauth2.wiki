@@ -1,8 +1,8 @@
-# OmniAuth Google OAuth2 Strategy
-
-Get your API key at https://code.google.com/apis/console/
-
 ## FAQ's
+
+### Where can I get my API key?
+
+Answer: Get your API key at https://code.google.com/apis/console/
 
 ### Where is the omniauth path to start the oauth2 handshake?
 
