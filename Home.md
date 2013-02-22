@@ -5,11 +5,13 @@ Get your API key at https://code.google.com/apis/console/
 
 **FAQ's**
 
-Where is the omniauth path to start the oauth2 handshake?
+## Where is the omniauth path to start the oauth2 handshake?
 
 Answer: auth/google_oauth2
 
-Example genericized hash returned from google:
+## What does a response from google look like during the handshake?
+
+Answer: Example genericized hash returned from google:
 
     {"provider"=>"google_oauth2",
      "uid"=>"999999999999999999999",
@@ -41,3 +43,9 @@ Example genericized hash returned from google:
          "hd"=>"company_name.com"}
       }
     }
+
+## Tips on the scope parameter
+
+* You don't need the https://www.googleapis.com/auth/ prefix.
+* You provide a comma separated list, without spaces. 
+* You need to give userinfo.email to get the email.
