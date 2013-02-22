@@ -2,15 +2,13 @@
 
 ### Where can I get my API key?
 
-Answer: Get your API key at https://code.google.com/apis/console/
+Get your API key at https://code.google.com/apis/console/
 
 ### Where is the omniauth path to start the oauth2 handshake?
 
-Answer: auth/google_oauth2
+auth/google_oauth2
 
 ### What does a response from google look like during the handshake?
-
-Answer: Example genericized hash returned from google:
 
     {"provider"=>"google_oauth2",
      "uid"=>"999999999999999999999",
