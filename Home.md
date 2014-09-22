@@ -30,7 +30,7 @@ auth/google_oauth2
             :raw_info => {
                 :id => "123456789",
                 :email => "user@domain.example.com",
-                :verified_email => true,
+                :email_verified => true,
                 :name => "John Doe",
                 :given_name => "John",
                 :family_name => "Doe",
