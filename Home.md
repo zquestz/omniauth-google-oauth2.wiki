@@ -11,41 +11,55 @@ auth/google_oauth2
 ### What does a response from google look like during the handshake?
 
     {
-        :provider => "google_oauth2",
-        :uid => "123456789",
-        :info => {
-            :name => "John Doe",
-            :email => "john@company_name.com",
-            :first_name => "John",
-            :last_name => "Doe",
-            :image => "https://lh3.googleusercontent.com/url/photo.jpg"
-        },
-        :credentials => {
-            :token => "token",
-            :refresh_token => "another_token",
-            :expires_at => 1354920555,
-            :expires => true
-        },
-        :extra => {
-            :raw_info => {
-                :id => "123456789",
-                :email => "user@domain.example.com",
-                :email_verified => true,
-                :name => "John Doe",
-                :given_name => "John",
-                :family_name => "Doe",
-                :link => "https://plus.google.com/123456789",
-                :picture => "https://lh3.googleusercontent.com/url/photo.jpg",
-                :gender => "male",
-                :birthday => "0000-06-25",
-                :locale => "en",
-                :hd => "company_name.com"
-            }
+      "provider" => "google_oauth2",
+      "uid" => "100000000000000000000",
+      "info" => {
+        "name" => "John Smith",
+        "email" => "john@example.com",
+        "first_name" => "John",
+        "last_name" => "Smith",
+        "image" => "https://lh4.googleusercontent.com/photo.jpg",
+        "urls" => {
+          "google" => "https://plus.google.com/+JohnSmith"
         }
+      },
+      "credentials" => {
+        "token" => "TOKEN",
+        "refresh_token" => "REFRESH_TOKEN",
+        "expires_at" => 1496120719,
+        "expires" => true
+      },
+      "extra" => {
+        "id_token" => "ID_TOKEN",
+        "id_info" => {
+          "azp" => "APP_ID",
+          "aud" => "APP_ID",
+          "sub" => "100000000000000000000",
+          "email" => "john@example.com",
+          "email_verified" => true,
+          "at_hash" => "HK6E_P6Dh8Y93mRNtsDB1Q",
+          "iss" => "accounts.google.com",
+          "iat" => 1496117119,
+          "exp" => 1496120719
+        },
+        "raw_info" => {
+          "kind" => "plus#personOpenIdConnect",
+          "gender" => "male",
+          "sub" => "100000000000000000000",
+          "name" => "John Smith",
+          "given_name" => "John",
+          "family_name" => "Smith",
+          "profile" => "https://plus.google.com/+JohnSmith",
+          "picture" => "https://lh4.googleusercontent.com/photo.jpg?sz=50",
+          "email" => "john@example.com",
+          "email_verified" => "true",
+          "locale" => "en",
+          "hd" => "company.com"
+        }
+      }
     }
 
 ### Tips on the scope parameter
 
 * You don't need the https://www.googleapis.com/auth/ prefix.
 * You provide a comma separated list, without spaces. 
-* You need to give userinfo.email to get the email.
