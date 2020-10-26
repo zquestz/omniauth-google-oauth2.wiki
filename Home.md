@@ -63,3 +63,21 @@ auth/google_oauth2
 
 * You don't need the https://www.googleapis.com/auth/ prefix.
 * You provide a comma separated list, without spaces. 
+
+### How to limit domains allowed for google at request time
+
+As part of configuring the provider you can statically declare `hd` in order to limit the domains that can be requested from google.
+
+```ruby
+Rails.application.config.middleware.use OmniAuth::Builder do
+  provider :google_oauth2, ENV['GOOGLE_CLIENT_ID'], ENV['GOOGLE_CLIENT_SECRET'], { hd: 'example.com' } 
+end
+```
+
+To do this at runtime, the best way that i have found is to request to the authorize_path with the parameters you would like to inject. 
+
+```ruby
+# in rails link
+Rails.application.routes.url_helpers.user_google_oauth2_omniauth_authorize_path({ hd: 'example.com' })
+```
+
